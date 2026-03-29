@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resilient Health Uganda | Empowering Women & Environmental Justice</title>
+  <!-- SEO Best Practices -->
+  <meta name="description" content="Resilient Health stays committed to advancing gender equality and social justice across Uganda through community-led programs.">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#1D4B44',
+              dark: '#12302b',
+              light: '#E8F3F1',
+              accent: '#D4AF37'
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'slide-down': 'slideDown 0.4s ease-out',
+            'scale-in': 'scaleIn 0.3s ease-out',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            slideDown: { '0%': { opacity: '0', transform: 'translateY(-20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            scaleIn: { '0%': { opacity: '0', transform: 'scale(0.95)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: white;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #1D4B44, #347d73);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1D4B44;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #12302b;
+    }
+  </style>
+
+  <!-- Import Maps for ES Modules via CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "lucide-react": "https://esm.sh/lucide-react@0.292.0"
+      }
+    }
+  </script>
+
+  <!-- Babel Standalone -->
+  <script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" data-type="module">
+    import React, { useState, useEffect } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { 
+      Menu, X, Heart, Globe, Shield, Coins, Users, Mail, Phone, MapPin, 
+      ArrowRight, ExternalLink, Leaf, Scale, CheckCircle
+    } from 'lucide-react';
+
+    // --- Components ---
+
+    const Navbar = ({ activePage, setActivePage, openDonate }) => {
+      const [isOpen, setIsOpen] = useState(false);
+      const [scrolled, setScrolled] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const navLinks = [
+        { name: 'Home', id: 'home' },
+        { name: 'About Us', id: 'about' },
+        { name: 'Programs', id: 'programs' },
+        { name: 'Contact', id: 'contact' }
+      ];
+
+      return (
+        <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-5'}`}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-16">
+              <div className="flex items-center gap-3 cursor-pointer group" onClick={() => setActivePage('home')}>
+                <div className={`w-12 h-12 bg-brand rounded-2xl flex items-center justify-center transform group-hover:rotate-12 transition-all shadow-lg`}>
+                  <Leaf className="text-white w-7 h-7" />
+                </div>
+                <div>
+                  <span className={`text-2xl font-display font-extrabold block leading-none tracking-tight ${scrolled || activePage !== 'home' ? 'text-brand' : 'text-brand'}`}>RESILIENT</span>
+                  <span className="text-[0.65rem] font-bold text-brand-accent tracking-[0.3em] uppercase">Health Uganda</span>
+                </div>
+              </div>
+              
+              <div className="hidden md:flex items-center space-x-10">
+                {navLinks.map((link) => (
+                  <button
+                    key={link.id}
+                    onClick={() => setActivePage(link.id)}
+                    className={`text-sm font-bold tracking-wide transition-all duration-300 relative ${
+                      activePage === link.id ? 'text-brand' : 'text-gray-600 hover:text-brand'
+                    }`}
+                  >
+                    {link.name}
+                    {activePage === link.id && (
+                      <span className="absolute -bottom-2 left-0 w-full h-1 bg-brand-accent rounded-full animate-fade-in"></span>
+                    )}
+                  </button>
+                ))}
+                <button 
+                  onClick={openDonate}
+                  className="bg-brand text-white px-8 py-3 rounded-2xl text-sm font-extrabold hover:bg-brand-dark hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+                >
+                  Donate Now
+                </button>
+              </div>
+
+              <div className="md:hidden flex items-center">
+                <button onClick={() => setIsOpen(!isOpen)} className="text-brand p-2 focus:outline-none">
+                  {isOpen ? <X size={28} /> : <Menu size={28} />}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Menu */}
+          {isOpen && (
+            <div className="md:hidden glass w-full animate-slide-down border-b border-gray-100">
+              <div className="px-6 py-8 space-y-4">
+                {navLinks.map((link) => (
+                  <button
+                    key={link.id}
+                    onClick={() => { setActivePage(link.id); setIsOpen(false); }}
+                    className={`block w-full text-left p-4 text-lg font-bold rounded-2xl transition-all ${
+                      activePage === link.id ? 'bg-brand text-white' : 'text-gray-700 hover:bg-brand-light'
+                    }`}
+                  >
+                    {link.name}
+                  </button>
+                ))}
+                <button 
+                  onClick={() => { openDonate(); setIsOpen(false); }}
+                  className="w-full bg-brand-accent text-brand p-4 rounded-2xl text-lg font-extrabold shadow-lg"
+                >
+                  Donate Today
+                </button>
+              </div>
+            </div>
+          )}
+        </nav>
+      );
+    };
+
+    const DonateModal = ({ isOpen, onClose }) => {
+      const [step, setStep] = useState(1);
+      const [amount, setAmount] = useState('50');
+
+      if (!isOpen) return null;
+
+      const amounts = ['25', '50', '100', '250', 'Custom'];
+
+      return (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-brand/80 backdrop-blur-sm animate-fade-in" onClick={onClose}></div>
+          <div className="bg-white rounded-[2.5rem] w-full max-w-lg relative z-10 shadow-3xl overflow-hidden animate-scale-in">
+            <button onClick={onClose} className="absolute top-6 right-6 text-gray-400 hover:text-brand transition-colors">
+              <X size={24} />
+            </button>
+            
+            <div className="p-8 md:p-12">
+              {step === 1 ? (
+                <div className="animate-fade-in">
+                  <div className="w-16 h-16 bg-brand-light rounded-2xl flex items-center justify-center mb-6">
+                    <Heart className="text-brand w-8 h-8 fill-brand-accent" />
+                  </div>
+                  <h3 className="text-3xl font-display font-black text-brand mb-2">Support our Resilience</h3>
+                  <p className="text-gray-600 mb-8 font-medium">Your contribution directly fuels our fight for environmental and social justice in Uganda.</p>
+                  
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
+                    {amounts.map((a) => (
+                      <button
+                        key={a}
+                        onClick={() => setAmount(a === 'Custom' ? '' : a)}
+                        className={`p-4 rounded-2xl border-2 font-bold transition-all ${
+                          (amount === a || (a === 'Custom' && !amounts.includes(amount))) 
+                          ? 'border-brand bg-brand text-white shadow-lg' 
+                          : 'border-gray-100 bg-gray-50 text-gray-500 hover:border-brand-accent'
+                        }`}
+                      >
+                        {a === 'Custom' ? 'Custom' : `$${a}`}
+                      </button>
+                    ))}
+                  </div>
+                  
+                  <button 
+                    onClick={() => setStep(2)}
+                    className="w-full bg-brand text-white py-5 rounded-2xl font-black text-lg hover:bg-brand-dark shadow-xl hover:-translate-y-1 transition-all"
+                  >
+                    Proceed to Payment
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center py-10 animate-fade-in">
+                  <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-8">
+                    <CheckCircle className="text-green-600 w-12 h-12" />
+                  </div>
+                  <h3 className="text-3xl font-display font-black text-brand mb-4">Webale Nnyo!</h3>
+                  <p className="text-gray-600 text-center font-medium max-w-xs mb-8">
+                    Thank you for your generosity. A confirmation email has been sent to your account.
+                  </p>
+                  <button 
+                    onClick={onClose}
+                    className="bg-brand text-white px-10 py-4 rounded-2xl font-bold shadow-lg hvr-bounce-in"
+                  >
+                    Back to Home
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const Hero = ({ onAction, openDonate }) => (
+      <section className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden">
+        {/* Modern Background with Image and Gradients */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <img 
+            src="hero.png" 
+            alt="Empowering Ugandan Women" 
+            className="w-full h-full object-cover grayscale-[30%] opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-tr from-white via-white/40 to-brand-accent/20"></div>
+          <div className="absolute -top-24 -right-24 w-[40rem] h-[40rem] bg-brand-light rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+          <div className="absolute top-1/2 left-0 w-96 h-96 bg-brand-accent/20 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-4xl animate-slide-up">
+            <div className="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-brand/5 border border-brand/10 text-brand text-xs font-black uppercase tracking-[0.2em] mb-10 shadow-sm backdrop-blur-sm">
+              <Shield size={16} className="text-brand-accent" />
+              Resilient Health Organization
+            </div>
+            <h1 className="text-6xl md:text-8xl font-display font-black text-brand leading-[1.05] mb-10 tracking-tight">
+              Advancing <span className="text-gradient underline decoration-brand-accent underline-offset-8 decoration-4">Feminist</span> <br/>
+              Future in Uganda.
+            </h1>
+            <p className="text-xl md:text-3xl text-gray-700 mb-12 leading-relaxed font-medium max-w-3xl">
+              We operate at the core of human rights and environmental stewardship, ensuring women and WHRDs thrive in safe, just environments.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6">
+              <button 
+                onClick={openDonate}
+                className="bg-brand text-white px-10 py-5 rounded-[2rem] text-xl font-black flex items-center justify-center gap-3 hover:bg-brand-dark hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 group"
+              >
+                Support Us <Heart className="w-6 h-6 group-hover:scale-125 transition-transform text-brand-accent" />
+              </button>
+              <button 
+                onClick={() => onAction('about')}
+                className="bg-white text-brand border-2 border-brand px-10 py-5 rounded-[2rem] text-xl font-black hover:bg-brand hover:text-white transition-all duration-300 shadow-lg"
+              >
+                Our Mission
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const About = () => (
+      <section className="py-32 bg-white relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-24 items-center">
+            <div className="animate-fade-in order-2 lg:order-1">
+              <div className="flex items-center gap-4 mb-4">
+                <span className="text-brand-accent font-black tracking-widest uppercase text-sm">Since 2021</span>
+                <div className="h-0.5 flex-1 bg-brand/10"></div>
+              </div>
+              <h2 className="text-5xl font-display font-black text-brand mb-8 leading-tight">Leadership Built on <br/><span className="text-brand-accent">Real Experience.</span></h2>
+              <p className="text-gray-600 text-xl mb-6 leading-loose font-medium">
+                Founded in 2021, Resilient Health is a grassroots feminist organization dedicated to advancing gender equality and social justice across Uganda. 
+              </p>
+              <p className="text-gray-600 text-xl mb-12 leading-loose font-medium">
+                We are 100% women-led. Our board and staff consist of 12 dedicated women whose strategic decisions are rooted in the lived realities of their communities.
+              </p>
+              <div className="grid sm:grid-cols-2 gap-8">
+                <div className="p-10 bg-brand-light rounded-3xl border-b-8 border-brand hover:shadow-2xl transition-all group">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform">
+                    <Heart className="text-brand-accent w-7 h-7" />
+                  </div>
+                  <h3 className="font-black text-brand mb-3 text-2xl">Mission</h3>
+                  <p className="text-gray-600 font-semibold leading-relaxed">Empowering Ugandan women and WHRDs through advocacy, economics, and health.</p>
+                </div>
+                <div className="p-10 bg-gray-50 rounded-3xl border-b-8 border-brand-accent hover:shadow-2xl transition-all group">
+                  <div className="w-14 h-14 bg-brand-accent rounded-2xl flex items-center justify-center mb-6 group-hover:-rotate-6 transition-transform">
+                    <Globe className="text-brand w-7 h-7" />
+                  </div>
+                  <h3 className="font-black text-brand mb-3 text-2xl">Vision</h3>
+                  <p className="text-gray-600 font-semibold leading-relaxed">A just Uganda where all women live in a healthy environment and exercise full rights.</p>
+                </div>
+              </div>
+            </div>
+            <div className="relative order-1 lg:order-2">
+              <div className="aspect-[4/5] bg-gray-100 rounded-[3rem] overflow-hidden shadow-3xl relative">
+                <img 
+                  src="about.png" 
+                  alt="Ugandan Environmental Advocates" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-10 -left-10 glass p-10 rounded-[2.5rem] shadow-2xl border-4 border-white hidden md:block animate-slide-up">
+                <div className="flex items-center gap-6">
+                  <div className="text-6xl font-black text-brand-accent">12</div>
+                  <div className="h-12 w-1 bg-brand/10 mx-2"></div>
+                  <div>
+                    <span className="block text-sm uppercase tracking-[0.2em] font-black text-brand/60">Expert</span>
+                    <span className="block text-xl font-bold text-brand">Women Leaders</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Programs = () => {
+      const progs = [
+        {
+          icon: <Shield className="w-8 h-8" />,
+          title: "WHRD Protection",
+          desc: "Safeguarding Women Human Rights Defenders advocating for social justice in high-risk zones."
+        },
+        {
+          icon: <Heart className="w-8 h-8" />,
+          title: "SRHR Initiatives",
+          desc: "Promoting Sexual and Reproductive Health and Rights through education and community care."
+        },
+        {
+          icon: <Leaf className="w-8 h-8" />,
+          title: "Eco Justice",
+          desc: "Empowering women at the intersection of resource management, land rights, and climate."
+        },
+        {
+          icon: <Coins className="w-8 h-8" />,
+          title: "Economic Justice",
+          desc: "Removing barriers to financial independence and fair resource distribution for rural women."
+        },
+        {
+          icon: <Scale className="w-8 h-8" />,
+          title: "Peace Building",
+          desc: "Feminist approaches to conflict resolution and community peace-building workshops."
+        },
+        {
+          icon: <Users className="w-8 h-8" />,
+          title: "Outreach 21",
+          desc: "Our Hub-and-Spoke model reaching peri-urban settlements and remote rural districts."
+        }
+      ];
+
+      return (
+        <section className="py-32 bg-brand text-white relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[50rem] h-[50rem] bg-brand-accent/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="text-center max-w-3xl mx-auto mb-24">
+              <span className="text-brand-accent font-black tracking-[0.3em] uppercase text-sm mb-6 block">Our Impact Circles</span>
+              <h2 className="text-5xl md:text-6xl font-display font-black mb-8 leading-tight">Key Programs for <br/>Uganda's Women.</h2>
+              <p className="text-white/70 text-xl font-medium">Sustainable change happens when women lead. We focus on six strategic pillars.</p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {progs.map((p, i) => (
+                <div key={i} className="group p-10 rounded-[2.5rem] bg-white/5 border border-white/10 hover:bg-white hover:text-brand transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl shadow-inner">
+                  <div className="mb-8 w-20 h-20 bg-brand-accent/20 rounded-3xl flex items-center justify-center group-hover:bg-brand group-hover:text-brand-accent transition-colors duration-500 shadow-lg">
+                    {p.icon}
+                  </div>
+                  <h3 className="text-3xl font-display font-black mb-4 tracking-tight">{p.title}</h3>
+                  <p className="text-white/60 group-hover:text-gray-600 leading-relaxed font-medium text-lg">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Contact = () => {
+      const [submitted, setSubmitted] = useState(false);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setSubmitted(true);
+        setTimeout(() => setSubmitted(false), 5000);
+      };
+
+      return (
+        <section className="py-32 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-24 items-center">
+              <div>
+                <h2 className="text-5xl font-display font-black text-brand mb-10 leading-tight">Connect with the <br/>Resilient Team.</h2>
+                <div className="space-y-10">
+                  <div className="flex items-center gap-8 group">
+                    <div className="w-20 h-20 bg-brand-light rounded-[2rem] flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-brand-accent transition-all duration-300 shadow-lg">
+                      <MapPin size={32} />
+                    </div>
+                    <div>
+                      <h4 className="font-black text-2xl text-brand mb-1">Office Location</h4>
+                      <p className="text-gray-500 text-lg font-medium">Plot 42, Bukoto Street, Kamwokya, Kampala</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-8 group">
+                    <div className="w-20 h-20 bg-brand-light rounded-[2rem] flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-brand-accent transition-all duration-300 shadow-lg">
+                      <Mail size={32} />
+                    </div>
+                    <div>
+                      <h4 className="font-black text-2xl text-brand mb-1">Email Channel</h4>
+                      <p className="text-gray-500 text-lg font-medium">resilienthealth24@gmail.com</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-8 group">
+                    <div className="w-20 h-20 bg-brand-light rounded-[2rem] flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-brand-accent transition-all duration-300 shadow-lg">
+                      <Phone size={32} />
+                    </div>
+                    <div>
+                      <h4 className="font-black text-2xl text-brand mb-1">Helpline</h4>
+                      <p className="text-gray-500 text-lg font-medium">+256 755 930 573</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative">
+                <div className="absolute inset-0 bg-brand-accent/20 rounded-[3rem] rotate-3 -z-10 blur-2xl"></div>
+                <div className="bg-white border border-gray-100 rounded-[3rem] p-12 shadow-3xl">
+                  {submitted ? (
+                    <div className="py-20 text-center animate-fade-in">
+                      <CheckCircle className="w-24 h-24 text-brand-accent mx-auto mb-8 animate-bounce" />
+                      <h3 className="text-4xl font-black text-brand mb-4">Message Sent!</h3>
+                      <p className="text-gray-600 text-xl font-medium">We'll reach back as soon as possible.</p>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-8">
+                      <div className="grid md:grid-cols-2 gap-8">
+                        <div>
+                          <label className="block text-sm font-black text-brand mb-3 uppercase tracking-wider">Full Name</label>
+                          <input type="text" required className="w-full px-6 py-5 bg-gray-50 rounded-2xl focus:ring-4 focus:ring-brand/10 border-none outline-none font-bold" placeholder="Your Name" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-black text-brand mb-3 uppercase tracking-wider">Email</label>
+                          <input type="email" required className="w-full px-6 py-5 bg-gray-50 rounded-2xl focus:ring-4 focus:ring-brand/10 border-none outline-none font-bold" placeholder="your@email.com" />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-black text-brand mb-3 uppercase tracking-wider">Message</label>
+                        <textarea rows="4" required className="w-full px-6 py-5 bg-gray-50 rounded-2xl focus:ring-4 focus:ring-brand/10 border-none outline-none font-bold resize-none" placeholder="Your message..."></textarea>
+                      </div>
+                      <button type="submit" className="w-full bg-brand text-white py-6 rounded-[2rem] font-black text-xl hover:bg-brand-dark shadow-2xl transform hover:-translate-y-2 transition-all group">
+                        Send Secure Message <ArrowRight className="inline-block ml-2 group-hover:translate-x-2 transition-transform" />
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Footer = ({ setActivePage, openDonate }) => (
+      <footer className="bg-brand-dark text-white pt-32 pb-16 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid md:grid-cols-4 gap-20 mb-20">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-16 h-16 bg-white/10 rounded-3xl flex items-center justify-center backdrop-blur-md">
+                  <Leaf className="text-brand-accent w-10 h-10" />
+                </div>
+                <div>
+                  <span className="text-4xl font-display font-black block tracking-tight">RESILIENT</span>
+                  <span className="text-[0.7rem] font-black text-brand-accent tracking-[0.4em] uppercase opacity-70">Health Uganda</span>
+                </div>
+              </div>
+              <p className="text-white/50 text-xl max-w-md leading-loose font-medium mb-12">
+                Empowering the grassroots through healthcare initiatives and advocacy since 2021.
+              </p>
+              <div className="flex gap-4">
+                <button onClick={openDonate} className="bg-brand-accent text-brand px-10 py-5 rounded-[1.5rem] font-black text-lg hover:bg-white transition-all shadow-xl">
+                  Support Our Fight
+                </button>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-black text-2xl mb-8">Navigation</h4>
+              <ul className="space-y-6 text-xl font-bold text-white/40">
+                <li><button onClick={() => setActivePage('home')} className="hover:text-brand-accent transition-all flex items-center gap-3 group"><ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" /> Home</button></li>
+                <li><button onClick={() => setActivePage('about')} className="hover:text-brand-accent transition-all flex items-center gap-3 group"><ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" /> Who We Are</button></li>
+                <li><button onClick={() => setActivePage('programs')} className="hover:text-brand-accent transition-all flex items-center gap-3 group"><ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" /> Key Programs</button></li>
+                <li><button onClick={() => setActivePage('contact')} className="hover:text-brand-accent transition-all flex items-center gap-3 group"><ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" /> Contact</button></li>
+              </ul>
+            </div>
+          </div>
+          <div className="pt-20 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8 text-white/30 font-bold">
+            <p>© {new Date().getFullYear()} Resilient Health Uganda. All Rights Reserved.</p>
+            <div className="flex items-center gap-3">
+              <MapPin size={20} className="text-brand-accent" />
+              <span>Plot 42 Bukoto Street, Kampala</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    export default function App() {
+      const [activePage, setActivePage] = useState('home');
+      const [isDonateOpen, setIsDonateOpen] = useState(false);
+
+      useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, [activePage]);
+
+      return (
+        <div className="min-h-screen bg-white">
+          <DonateModal isOpen={isDonateOpen} onClose={() => setIsDonateOpen(false)} />
+          <Navbar activePage={activePage} setActivePage={setActivePage} openDonate={() => setIsDonateOpen(true)} />
+          
+          <main className="animate-fade-in">
+            {activePage === 'home' && (
+              <>
+                <Hero onAction={setActivePage} openDonate={() => setIsDonateOpen(true)} />
+                <About />
+                <Programs />
+                <Contact />
+              </>
+            )}
+            
+            {activePage === 'about' && (
+              <div className="pt-20">
+                <div className="bg-brand py-32 text-center relative overflow-hidden">
+                  <div className="absolute inset-0 opacity-20 transform scale-110">
+                    <img src="about.png" className="w-full h-full object-cover blur-sm" />
+                  </div>
+                  <div className="relative z-10">
+                    <h1 className="text-6xl md:text-8xl font-display font-black text-white mb-6">Our Deep Roots</h1>
+                    <p className="max-w-2xl mx-auto text-brand-accent text-2xl font-black uppercase tracking-[0.3em] px-4">Grassroots Leadership since 2021</p>
+                  </div>
+                </div>
+                <About />
+                <section className="py-32 bg-gray-50">
+                  <div className="max-w-7xl mx-auto px-4 text-center">
+                    <h2 className="text-5xl font-display font-black text-brand mb-8 underline decoration-brand-accent underline-offset-12 decoration-4">Our Hub-and-Spoke Model</h2>
+                    <p className="text-2xl text-gray-600 max-w-4xl mx-auto mb-20 font-medium leading-relaxed">
+                      While headquartered in Kampala for national advocacy, we directly reach Peri-urban settlements and Rural districts where women face the highest environmental and economic risks.
+                    </p>
+                    <div className="grid md:grid-cols-3 gap-10">
+                      {[
+                        { title: 'National Hub', desc: 'Networking & Policy Advocacy in Kampala', icon: <Globe /> },
+                        { title: 'Peri-Urban', desc: 'Settlement outreach & WHRD protection', icon: <Shield /> },
+                        { title: 'Rural Speak', desc: 'Land rights & community environmentalism', icon: <Leaf /> }
+                      ].map((item, idx) => (
+                        <div key={idx} className="bg-white p-12 rounded-[3.5rem] shadow-xl hover:shadow-2xl transition-all border border-gray-100 group">
+                          <div className="w-20 h-20 bg-brand-light text-brand rounded-2xl mx-auto flex items-center justify-center mb-8 group-hover:bg-brand group-hover:text-brand-accent transition-all shadow-lg">
+                            {React.cloneElement(item.icon, { size: 40 })}
+                          </div>
+                          <h3 className="text-3xl font-display font-black text-brand mb-4">{item.title}</h3>
+                          <p className="text-gray-500 font-bold text-lg">{item.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              </div>
+            )}
+            
+            {activePage === 'programs' && (
+              <div className="pt-20">
+                <div className="bg-brand py-32 text-center text-white">
+                  <h1 className="text-6xl md:text-8xl font-display font-black mb-6">Strategic Impact</h1>
+                  <p className="text-brand-accent text-2xl font-black uppercase tracking-[0.3em]">Protecting Rights, Empowering Lives</p>
+                </div>
+                <Programs />
+              </div>
+            )}
+
+            {activePage === 'contact' && (
+              <div className="pt-20">
+                <div className="bg-brand py-32 text-center text-white">
+                  <h1 className="text-6xl md:text-8xl font-display font-black mb-6">Get in Touch</h1>
+                  <p className="text-brand-accent text-2xl font-black uppercase tracking-[0.3em]">Join the movement today</p>
+                </div>
+                <Contact />
+              </div>
+            )}
+          </main>
+
+          <Footer setActivePage={setActivePage} openDonate={() => setIsDonateOpen(true)} />
+        </div>
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
