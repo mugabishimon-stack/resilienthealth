@@ -1,0 +1,9 @@
+{
+  "name": "resilient-health",
+  "version": "1.0.0",
+  "description": "Resilient Health Uganda Web Application",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

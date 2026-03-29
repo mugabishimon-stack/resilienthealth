@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "resilient-health",
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "*.png", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
